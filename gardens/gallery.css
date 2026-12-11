@@ -1,0 +1,136 @@
+/* The opening plate fills a viewport. Only this plate handles scene navigation. */
+.garden {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  height: 100svh;
+  color: #fff9e9;
+  background: #293927;
+  --garden-margin: clamp(22px, 4.5vw, 84px);
+}
+.garden-art, .garden-art img, .garden-art canvas,
+.garden-next, .garden::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.garden-art img { display: block; object-fit: cover; }
+.garden-art canvas { display: block; opacity: 0; }
+.garden::after {
+  content: "";
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #11160f51, transparent 18%, transparent 50%, #080e0bd4 100%),
+              linear-gradient(75deg, #10150f48, transparent 58%);
+}
+.garden-next { z-index: 2; background: transparent; border: 0; color: inherit; cursor: pointer; }
+.garden button:focus-visible, .garden a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.garden-next:focus-visible { outline-offset: -8px !important; }
+.garden-title {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  left: var(--garden-margin);
+  right: var(--garden-margin);
+  bottom: clamp(144px, 19svh, 214px);
+  text-shadow: 0 2px 24px #1722175c;
+}
+.scene-kicker, .garden-hint, .garden-skip {
+  font: 550 12px/1.45 Arial, sans-serif;
+  letter-spacing: .12em;
+}
+.scene-kicker { text-transform: uppercase; }
+.garden-title h1 {
+  margin: 12px 0 16px -.045em;
+  font: 400 clamp(88px, 11.4vw, 204px)/.89 'Instrument Serif', Georgia, serif;
+  letter-spacing: -.055em;
+}
+.garden-title em { font-weight: 400; }
+.garden-title p { margin: 0; font: 17px/1.6 'Noto Serif CJK SC', serif; letter-spacing: .27em; }
+.garden-bar {
+  position: absolute;
+  z-index: 4;
+  left: var(--garden-margin);
+  right: var(--garden-margin);
+  bottom: max(25px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.75vw, 34px);
+  pointer-events: none;
+}
+.garden-sequence { display: flex; align-items: stretch; gap: 9px; pointer-events: auto; }
+.garden-sequence button {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: .5em;
+  min-width: clamp(70px, 6.2vw, 105px);
+  padding: 11px 2px;
+  border: 0;
+  border-top: 1px solid #fff8;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: 14px/1.5 Arial, sans-serif;
+}
+.garden-sequence button::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s;
+}
+.garden-sequence button[aria-pressed=true]::before, .garden-sequence button:hover::before { transform: scaleX(1); }
+.garden-sequence span { font: italic 14px/1 'Instrument Serif', Georgia, serif; }
+.garden-hint { margin-left: auto; text-shadow: 0 1px 8px #111; letter-spacing: .06em; }
+.garden-skip { position: relative; z-index: 4; display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; pointer-events: auto; color: inherit; }
+/* Later plates arrive from the right; earlier plates retrace the movement. */
+.garden { --float-side: 1; }
+.garden[data-direction="backward"] { --float-side: -1; }
+.garden-outgoing { display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.is-floating .garden-outgoing {
+  display:block;
+  animation:garden-recede var(--float-duration) ease-in-out both;
+}
+.is-floating .garden-art { animation:garden-arrive var(--float-duration) cubic-bezier(.22,.61,.28,1) both; }
+.garden-title.reveal { animation:garden-title-arrive var(--float-duration) cubic-bezier(.22,.61,.28,1) both; }
+@keyframes garden-recede {
+  from { transform:scale(1); }
+  to { transform:translateX(calc(-2% * var(--float-side))) scale(1.045); }
+}
+@keyframes garden-arrive {
+  from { opacity:0; transform:translateX(calc(16% * var(--float-side))); }
+  to { opacity:1; transform:translateX(0); }
+}
+@keyframes garden-title-arrive {
+  0%, 12% { opacity:0; transform:translateX(calc(42px * var(--float-side))); }
+  100% { opacity:1; transform:translateX(0); }
+}
+@media(max-width:720px) {
+  .garden-title { bottom: clamp(160px, 26svh, 230px); }
+  .garden-title h1 { font-size: clamp(62px, 14.5vw, 100px); }
+  .garden-title p { font-size: 16px; }
+  .garden-bar { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; }
+  .garden-sequence { grid-column: 1/-1; width: 100%; }
+  .garden-sequence button { flex: 1; min-width: 0; }
+  .garden-hint { margin: 0; font-size: 12px; }
+}
+@media(max-height:510px) and (min-width:650px) {
+  .garden-title { bottom: 88px; }
+  .garden-title h1 { font-size: 76px; }
+  .garden-bar { bottom: 7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .garden *, .garden *::before { transition-duration: 0s; animation-duration: 0s; }
+}
+.garden[data-plate="4"]::after {
+  background: linear-gradient(180deg, #09122455, transparent 20%, transparent 48%, #10182e7a 82%, #121c34 100%),
+              linear-gradient(75deg, #0b102e42, transparent 58%);
+}

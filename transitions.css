@@ -1,0 +1,22 @@
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) {
+  animation: studio-leave 220ms ease-in both;
+}
+::view-transition-new(root) {
+  animation: studio-arrive 420ms cubic-bezier(.18,.72,.28,1) both;
+}
+@keyframes studio-leave {
+  to { opacity:0; }
+}
+@keyframes studio-arrive {
+  from { opacity:0; transform:translateY(10px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration:0s;
+  }
+}
+.reading-mode::view-transition-group(*),
+.reading-mode::view-transition-old(*),
+.reading-mode::view-transition-new(*) {animation-duration:0s}

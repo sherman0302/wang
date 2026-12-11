@@ -1,0 +1,96 @@
+@font-face {
+  font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('type/instrument-regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap;
+  src: url('type/instrument-italic.ttf') format('truetype');
+}
+:root {
+  --display-face: 'Instrument Serif', Georgia, 'Noto Serif CJK SC', serif;
+  --page-gutter: clamp(20px, 4.3vw, 88px);
+}
+.masthead {padding-inline:var(--page-gutter);border-bottom:1px solid #17191925}
+.wordmark,.signature-mark {font-family:var(--display-face);font-weight:400;letter-spacing:-.045em}
+.wordmark {font-size:clamp(30px, 3vw, 48px)}
+.topnav a {font-weight:500;letter-spacing:.09em;font-size:12px;display:inline-flex;align-items:center;min-height:44px}
+.home .masthead {
+  position:absolute;left:0;right:0;top:0;z-index:8;color:#fffaf0;background:linear-gradient(#12181065,transparent);border:0;
+  text-shadow:0 1px 10px #161810b0;pointer-events:none;
+}
+.home .masthead a {pointer-events:auto}
+.home main {animation:none}
+.home #studio-index {padding:clamp(58px,7vw,100px) var(--page-gutter);background:#fff}
+.home .sectionhead {border-top:0;padding:0;margin-bottom:30px;align-items:end}
+.home .sectionhead h2,.forms .title,.wardrobe .title,.forms .split h2 {
+  font-family:var(--display-face);font-weight:400;letter-spacing:-.045em;
+}
+.home .sectionhead h2 {font-size:clamp(54px,7.5vw,110px);line-height:.94}
+.home .sectionhead h2 em {font-weight:400}
+.home .cards {grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,32px)}
+.home .card .thumb {height:auto;aspect-ratio:1.28;max-height:none}
+.home .card .thumb img {object-position:65% 43%}
+.home .card .caption {display:block;margin-top:14px}
+.home .card .caption h2 {font-size:clamp(23px,2.4vw,40px);margin-bottom:4px}
+.home .card .caption .micro {font:normal 13px/1.5 Arial,sans-serif;letter-spacing:.075em;color:#4c4d46}
+.forms .inside,.wardrobe .inside {padding-inline:var(--page-gutter);padding-top:clamp(30px,4.5vw,72px)}
+.forms .title,.wardrobe .title {font-size:clamp(72px,10vw,172px);margin-top:6px}
+.forms .inside .split {padding:clamp(14px,2vw,28px);background:#e9d7bb;gap:clamp(25px,4vw,72px)}
+.forms #fold {background:#622b39;color:#fff0dc}
+.forms #fold .imgcrop {order:2}
+.forms #fold {grid-template-columns:minmax(270px,1fr) minmax(0,1.5fr)}
+.forms #fold .action {background:#fff0dc;color:#592834;border-color:#fff0dc}
+.wardrobe .split {background:#51192b;color:#fbefe5;gap:0;grid-template-columns:1fr 1fr}
+.wardrobe .split>div {padding:clamp(20px,4vw,68px)}
+.wardrobe .split .action {background:#fff9f0;color:#51192b;border-color:#fff9f0}
+.wardrobe .split>img {height:100%;min-height:380px;object-fit:cover}
+.forms .prose,.wardrobe .prose {max-width:820px;margin:clamp(36px,5vw,72px) auto}
+.series-links {display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid #bbbcb4;padding-top:20px;margin-top:48px}
+.series-links a {text-underline-offset:5px;text-decoration:underline;font-size:14px}
+@media(max-width:720px){
+  .masthead{height:66px}.topnav{gap:clamp(10px,3vw,18px)}.topnav a{font-size:10px}
+  .home .cards{grid-template-columns:1fr}.home .cards .card{margin-bottom:14px}
+  .forms #fold,.wardrobe .split{grid-template-columns:1fr}.forms #fold .imgcrop{order:0}
+  .wardrobe .split>img{min-height:0;max-height:440px!important}
+  .home .sectionhead{margin-bottom:20px}.home .sectionhead .micro{font-size:11px}
+}
+@media(max-width:380px){.wordmark{font-size:25px}.masthead{padding-inline:14px}.topnav a{font-size:9px}}
+
+.coast-edit {margin-block:clamp(48px,7vw,110px)}
+.coast-edit .sectionhead {align-items:baseline}
+.coast-edit .sectionhead span {font-size:.875rem;letter-spacing:.1em}
+.coast-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:36px clamp(12px,2vw,30px)}
+.coast-grid img {display:block;width:100%;height:auto;aspect-ratio:3/4}
+.coast-grid h3 {margin:12px 0 2px;font-size:1rem;line-height:1.45;font-weight:500}
+.coast-grid a:hover h3 {text-decoration:underline;text-underline-offset:.2em}
+.coast-grid span {font-variant-numeric:tabular-nums}
+@media(max-width:640px){.coast-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
+
+.forms main {background:#faf3e8;color:#4c2930}
+.forms .split img {height:auto}
+.forms .imgcrop {background:#ceb394}
+.forms .imgcrop.zoom img {transform-origin:50% 29%}
+.forms #stone .action {background:#65323d;border-color:#65323d;color:#fff4e4}
+.forms .prose,.forms .series-links {border-color:#c3a789}
+.home .forms-card .thumb img {object-position:50% 26%}
+.garment-details {padding-block:clamp(26px,4vw,60px);border-top:1px solid #c3a789}
+.garment-details h2 {font:400 clamp(32px,4.5vw,64px)/1.2 var(--display-face);margin:0 0 24px}
+.detail-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(12px,2.5vw,40px)}
+.detail-grid a {display:block;cursor:zoom-in}
+.detail-grid img {display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover}
+.detail-piece {display:block;font-size:.875rem;color:#744a48;margin-top:12px}
+.detail-grid strong {font:500 clamp(1rem,1.6vw,1.35rem)/1.5 var(--display-face)}
+.detail-grid a:hover strong {text-decoration:underline;text-underline-offset:.22em}
+#detail-view {width:fit-content;max-width:92vw;max-height:94svh;border:0;background:#faf1e3;color:#4c2930;padding:14px}
+#detail-view::backdrop {background:#321b21e0}
+#detail-view form {text-align:right;margin:0 0 8px}
+#detail-view button {background:#602836;color:#fff4e4;border:0;padding:7px 18px}
+#detail-view img {display:block;width:min(78vw,57svh,680px);height:auto;margin:auto;object-fit:contain}
+#detail-caption {margin:10px 0 2px}
+@media(max-width:720px){.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+
+@media(min-width:721px){
+  .forms .inside {max-width:1420px;margin-inline:auto}
+  .forms #stone {grid-template-columns:minmax(0,1fr) minmax(270px,1fr)}
+  .forms #fold {grid-template-columns:minmax(270px,1fr) minmax(0,1fr)}
+}
